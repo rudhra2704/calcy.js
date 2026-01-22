@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .calculator {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            width: 260px;
+        }
+
+        #result {
+            height: 50px;
+            border: 2px solid #333;
+            margin-bottom: 15px;
+            padding: 10px;
+            font-size: 20px;
+            text-align: right;
+            overflow-x: auto;
+        }
+
+        .Numbers, .operators {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .Numbers div,
+        .operators div,
+        #equal {
+            background: #e0e0e0;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            user-select: none;
+        }
+
+        .Numbers div:hover,
+        .operators div:hover,
+        #equal:hover {
+            background: #cfcfcf;
+        }
+
+        .operators div {
+            background: #ffd966;
+        }
+
+        #equal {
+            background: #4caf50;
+            color: white;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <div id="result"></div>
+
+    <div class="Numbers">
+        <div>7</div>
+        <div>8</div>
+        <div>9</div>
+        <div>4</div>
+        <div>5</div>
+        <div>6</div>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>0</div>
+    </div>
+
+    <div class="operators">
+        <div>+</div>
+        <div>-</div>
+        <div>*</div>
+        <div>/</div>
+    </div>
+
+    <div id="equal">=</div>
+</div>
+
+<script>
+    let numbers = document.querySelectorAll('.Numbers div');
+    let operators = document.querySelectorAll('.operators div');
+    let result = document.querySelector("#result");
+    let equal = document.querySelector("#equal");
+
+    operators.forEach((operator) => {
+        operator.addEventListener('click', () => {
+            result.innerText += operator.textContent;
+        });
+    });
+
+    numbers.forEach((number) => {
+        number.addEventListener('click', () => {
+            result.innerText += number.textContent;
+        });
+    });
+
+    equal.addEventListener('click', () => {
+        result.innerText = eval(result.innerText);
+    });
+</script>
+
+</body>
+</html>
